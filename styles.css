@@ -884,3 +884,7 @@ img { max-width: 100%; }
   .dashboard-main { padding: 1.25rem; }
   .usage-stats { grid-template-columns: 1fr; }
 }
+
+.demo-note { display: block; margin-top: 6px; opacity: .75; }
+:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
+button:disabled { opacity: .6; cursor: default; }

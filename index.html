@@ -7,8 +7,9 @@
   <meta name="description" content="Plataforma de herramientas de productividad e IA para creadores. Accede a generadores, calculadoras y recursos exclusivos con planes de suscripción." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
 </head>
 <body>
@@ -57,9 +58,9 @@
           <button class="btn btn-outline btn-lg" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Ver planes</button>
         </div>
         <div class="hero-stats">
-          <div class="stat"><strong>+12.4k</strong><span>Creadores</span></div>
-          <div class="stat"><strong>4.9★</strong><span>Valoración</span></div>
-          <div class="stat"><strong>98%</strong><span>Satisfacción</span></div>
+          <div class="stat"><strong>4</strong><span>Herramientas</span></div>
+          <div class="stat"><strong>$0</strong><span>Para empezar</span></div>
+          <div class="stat"><strong>5</strong><span>Tipos de prompt</span></div>
         </div>
       </div>
     </section>
@@ -115,7 +116,7 @@
         </div>
         <div class="pricing-toggle">
           <button class="toggle-btn active" id="toggleMonthly" onclick="setBilling('monthly')">Mensual</button>
-          <button class="toggle-btn" id="toggleYearly" onclick="setBilling('yearly')">Anual <span class="save-badge">-20%</span></button>
+          <button class="toggle-btn" id="toggleYearly" onclick="setBilling('yearly')">Anual <span class="save-badge">hasta -20%</span></button>
         </div>
         <div class="pricing-grid">
           <!-- FREE -->
@@ -192,7 +193,7 @@
     <section class="section cta-section">
       <div class="container cta-inner">
         <h2>¿Listo para potenciar tu negocio?</h2>
-        <p>Únete a miles de creadores que ya usan MembresíaPro para generar más contenido y cobrar mejor.</p>
+        <p>Genera contenido, organiza tus ideas y calcula mejor tus precios.</p>
         <button class="btn btn-primary btn-lg" onclick="openAuthModal('register')">Crear cuenta gratis</button>
       </div>
     </section>
@@ -242,7 +243,7 @@
         <!-- PROMPT TOOL -->
         <div class="tool-panel" id="tool-prompts">
           <div class="form-group">
-            <label>Tipo de prompt</label>
+            <label for="promptType">Tipo de prompt</label>
             <select id="promptType">
               <option value="chatgpt">ChatGPT / Claude (texto)</option>
               <option value="midjourney">Midjourney / Flux (imagen)</option>
@@ -252,12 +253,12 @@
             </select>
           </div>
           <div class="form-group">
-            <label>Tema o descripción</label>
+            <label for="promptInput">Tema o descripción</label>
             <textarea id="promptInput" rows="3" placeholder="Ej: Quiero un prompt para escribir un post de LinkedIn sobre productividad para freelancers..."></textarea>
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label>Tono</label>
+              <label for="promptTone">Tono</label>
               <select id="promptTone">
                 <option value="profesional">Profesional</option>
                 <option value="casual">Casual y cercano</option>
@@ -267,7 +268,7 @@
               </select>
             </div>
             <div class="form-group">
-              <label>Longitud</label>
+              <label for="promptLength">Longitud</label>
               <select id="promptLength">
                 <option value="corto">Corto</option>
                 <option value="medio" selected>Medio</option>
@@ -288,12 +289,12 @@
         <!-- IDEAS TOOL -->
         <div class="tool-panel" id="tool-ideas" style="display:none">
           <div class="form-group">
-            <label>Nicho o tema principal</label>
+            <label for="ideasTopic">Nicho o tema principal</label>
             <input type="text" id="ideasTopic" placeholder="Ej: Marketing digital, fitness, finanzas personales..." />
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label>Plataforma</label>
+              <label for="ideasPlatform">Plataforma</label>
               <select id="ideasPlatform">
                 <option value="instagram">Instagram</option>
                 <option value="tiktok">TikTok</option>
@@ -304,7 +305,7 @@
               </select>
             </div>
             <div class="form-group">
-              <label>Cantidad</label>
+              <label for="ideasCount">Cantidad</label>
               <select id="ideasCount">
                 <option value="5">5 ideas</option>
                 <option value="10" selected>10 ideas</option>
@@ -326,17 +327,17 @@
         <div class="tool-panel" id="tool-calculator" style="display:none">
           <div class="form-row">
             <div class="form-group">
-              <label>Horas estimadas del proyecto</label>
+              <label for="calcHours">Horas estimadas del proyecto</label>
               <input type="number" id="calcHours" value="20" min="1" />
             </div>
             <div class="form-group">
-              <label>Tu tarifa por hora ($)</label>
+              <label for="calcRate">Tu tarifa por hora ($)</label>
               <input type="number" id="calcRate" value="45" min="1" />
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label>Nivel de experiencia</label>
+              <label for="calcExperience">Nivel de experiencia</label>
               <select id="calcExperience">
                 <option value="1">Junior (sin multiplicador)</option>
                 <option value="1.2">Mid-level (+20%)</option>
@@ -345,12 +346,12 @@
               </select>
             </div>
             <div class="form-group">
-              <label>Margen de beneficio deseado (%)</label>
+              <label for="calcMargin">Margen de beneficio deseado (%)</label>
               <input type="number" id="calcMargin" value="25" min="0" max="100" />
             </div>
           </div>
           <div class="form-group">
-            <label>Gastos extras del proyecto ($)</label>
+            <label for="calcExtras">Gastos extras del proyecto ($)</label>
             <input type="number" id="calcExtras" value="0" min="0" />
           </div>
           <button class="btn btn-primary" onclick="calculatePrice()">Calcular precio recomendado</button>
@@ -395,11 +396,11 @@
         <div class="account-card">
           <h3>Perfil</h3>
           <div class="form-group">
-            <label>Nombre</label>
+            <label for="accName">Nombre</label>
             <input type="text" id="accName" />
           </div>
           <div class="form-group">
-            <label>Email</label>
+            <label for="accEmail">Email</label>
             <input type="email" id="accEmail" disabled />
           </div>
           <button class="btn btn-primary" onclick="saveProfile()">Guardar cambios</button>
@@ -446,7 +447,7 @@
       </div>
       <div class="pricing-toggle">
         <button class="toggle-btn active" id="toggleMonthly2" onclick="setBilling('monthly')">Mensual</button>
-        <button class="toggle-btn" id="toggleYearly2" onclick="setBilling('yearly')">Anual <span class="save-badge">-20%</span></button>
+        <button class="toggle-btn" id="toggleYearly2" onclick="setBilling('yearly')">Anual <span class="save-badge">hasta -20%</span></button>
       </div>
       <div class="pricing-grid">
         <div class="price-card">
@@ -491,22 +492,23 @@
 
   <!-- AUTH MODAL -->
   <div class="modal-overlay" id="authModal" style="display:none">
-    <div class="modal">
-      <button class="modal-close" onclick="closeAuthModal()">×</button>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="modal-close" onclick="closeAuthModal()" aria-label="Cerrar">×</button>
       <h2 id="authTitle">Iniciar sesión</h2>
       <p class="modal-sub" id="authSub">Accede a tu cuenta de MembresíaPro</p>
       <form id="authForm" onsubmit="handleAuth(event)">
         <div class="form-group" id="nameGroup" style="display:none">
-          <label>Nombre</label>
+          <label for="authName">Nombre</label>
           <input type="text" id="authName" placeholder="Tu nombre" />
         </div>
         <div class="form-group">
-          <label>Email</label>
+          <label for="authEmail">Email</label>
           <input type="email" id="authEmail" required placeholder="tu@email.com" />
         </div>
         <div class="form-group">
-          <label>Contraseña</label>
-          <input type="password" id="authPassword" required placeholder="••••••••" minlength="6" />
+          <label for="authPassword">Contraseña</label>
+          <input type="password" id="authPassword" required placeholder="••••••••" minlength="6" autocomplete="off" />
+          <small class="demo-note">Demo: tu contraseña no se envía ni se guarda. No uses una real.</small>
         </div>
         <button type="submit" class="btn btn-primary btn-block" id="authSubmit">Iniciar sesión</button>
       </form>
@@ -518,7 +520,7 @@
   </div>
 
   <!-- TOAST -->
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status"></div>
 
   <!-- FOOTER -->
   <footer class="footer">
@@ -531,6 +533,5 @@
     </div>
   </footer>
 
-  <script src="app.js"></script>
-</body>
+  </body>
 </html>
